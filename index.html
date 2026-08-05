@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="齐运晓的双语学术主页——北京师范大学心理学部心理统计与测量方向博士生。"
+    />
+    <title>齐运晓 · Yunxiao Qi</title>
+    <style>
+      :root {
+        --ink: #20242a;
+        --muted: #646b73;
+        --line: #d9dde1;
+        --paper: #f7f7f5;
+        --white: #fff;
+        --blue: #315a82;
+        --sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+        --serif: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      a { color: inherit; text-decoration: none; }
+      .site-header { background: #22272d; color: var(--white); }
+      .header-inner {
+        width: min(92%, 1000px);
+        min-height: 72px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      .site-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+      nav { display: flex; gap: 2rem; }
+      nav a { color: rgba(255,255,255,.78); font-size: .82rem; }
+      nav a:hover, nav a:focus-visible { color: var(--white); }
+      .page { width: min(92%, 1000px); margin: 0 auto; }
+      .profile {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 2.6rem;
+        align-items: center;
+        padding: 4.5rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .profile img {
+        width: 180px;
+        height: 180px;
+        border-radius: 3px;
+        object-fit: cover;
+        object-position: center 35%;
+      }
+      .label {
+        margin: 0 0 .55rem;
+        color: var(--blue);
+        font-size: .72rem;
+        font-weight: 700;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .profile h1 {
+        margin: 0 0 1rem;
+        font-family: var(--serif);
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        line-height: 1.1;
+      }
+      .profile h1 span {
+        margin-left: .55rem;
+        color: var(--muted);
+        font-size: .55em;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .profile-text > p:not(.label) { margin: .22rem 0; color: var(--muted); font-size: .95rem; }
+      .profile-text .position { color: var(--ink) !important; font-weight: 700; }
+      .section {
+        display: grid;
+        grid-template-columns: 210px 1fr;
+        gap: 2.5rem;
+        padding: 4.5rem 0;
+        border-bottom: 1px solid var(--line);
+        scroll-margin-top: 2rem;
+      }
+      .section-title > p {
+        margin: 0 0 .4rem;
+        color: var(--blue);
+        font-family: var(--serif);
+        font-size: .8rem;
+        font-weight: 700;
+      }
+      .section-title h2 { margin: 0; font-size: 1.35rem; line-height: 1.4; }
+      .section-title h2 span, .work-group h3 span {
+        display: block;
+        color: var(--muted);
+        font-family: var(--serif);
+        font-size: .72em;
+        font-weight: 400;
+      }
+      .education-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 1.5rem;
+        padding: 0 0 2rem;
+      }
+      .education-row + .education-row { padding-top: 2rem; border-top: 1px solid var(--line); }
+      .education-row:last-child { padding-bottom: 0; }
+      .period, .english, .school, .education-row h3 { margin: 0; }
+      .period, .work-year {
+        color: var(--blue);
+        font-family: var(--serif);
+        font-size: .85rem;
+        font-weight: 700;
+      }
+      .education-row h3 { font-size: 1rem; }
+      .english { color: var(--muted); font-family: var(--serif); font-size: .88rem; }
+      .school { margin-top: .55rem; font-size: .92rem; }
+      .status {
+        position: absolute;
+        top: 0;
+        right: 0;
+        padding: .16rem .55rem;
+        border: 1px solid var(--blue);
+        color: var(--blue);
+        font-size: .66rem;
+      }
+      .research-list, .citation-list, .award-list { list-style: none; margin: 0; padding: 0; }
+      .research-list li {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        padding: .8rem 0;
+        border-bottom: 1px solid var(--line);
+        font-weight: 600;
+      }
+      .research-list li:first-child { padding-top: 0; }
+      .research-list li:last-child { border-bottom: 0; }
+      .research-list span { color: var(--muted); font-family: var(--serif); font-weight: 400; }
+      #publications { grid-template-rows: auto auto; }
+      .work-group { grid-column: 2; min-width: 0; }
+      .work-group h3 { margin: 0 0 1.5rem; font-size: 1.05rem; }
+      .work-group + .work-group { margin-top: 3rem; }
+      .citation-list li {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 1.25rem;
+        padding: 1.15rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .citation-list p {
+        margin: 0;
+        color: #353a40;
+        font-family: var(--serif);
+        font-size: .94rem;
+        line-height: 1.8;
+      }
+      .citation-list a {
+        color: var(--blue);
+        font-family: var(--sans);
+        font-size: .75rem;
+        font-style: normal;
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: .2rem;
+      }
+      .award-list li {
+        display: grid;
+        grid-template-columns: 100px 1fr;
+        gap: 1.5rem;
+        padding: 1.15rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .award-list li:first-child { padding-top: 0; border-top: 0; }
+      .award-list > li > span {
+        color: var(--blue);
+        font-family: var(--serif);
+        font-size: .85rem;
+        font-weight: 700;
+      }
+      .award-list h3, .award-list p { margin: 0; }
+      .award-list h3 { font-size: .96rem; }
+      .award-list p { margin-top: .25rem; color: var(--muted); font-family: var(--serif); font-size: .88rem; }
+      footer {
+        min-height: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        color: var(--muted);
+        font-size: .75rem;
+      }
+      footer p { margin: 0; }
+      footer a { color: var(--blue); }
+      @media (max-width: 720px) {
+        .header-inner { min-height: 64px; }
+        nav { gap: 1rem; }
+        .profile { grid-template-columns: 110px 1fr; gap: 1.4rem; padding: 3rem 0; }
+        .profile img { width: 110px; height: 130px; }
+        .profile h1 { font-size: 2.35rem; }
+        .profile h1 span { display: block; margin: .35rem 0 0; }
+        .profile-text > p:not(.label) { font-size: .82rem; }
+        .section { grid-template-columns: 1fr; gap: 2.2rem; padding: 3.5rem 0; }
+        .education-row, .research-list li, .citation-list li, .award-list li {
+          grid-template-columns: 1fr;
+          gap: .25rem;
+        }
+        .education-row { gap: .55rem; }
+        .status { position: static; width: fit-content; margin-top: .5rem; }
+        .work-group { grid-column: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-name" href="#top">Yunxiao Qi</a>
+        <nav aria-label="页面导航">
+          <a href="#education">教育</a>
+          <a href="#research">研究</a>
+          <a href="#publications">成果</a>
+          <a href="#honors">荣誉</a>
+        </nav>
+      </div>
+    </header>
+    <main class="page" id="top">
+      <section class="profile">
+        <img src="yunxiao-qi.jpg" alt="齐运晓的个人照片" width="220" height="220" />
+        <div class="profile-text">
+          <p class="label">个人主页 · Academic Profile</p>
+          <h1>齐运晓 <span>Yunxiao Qi</span></h1>
+          <p class="position">心理学博士在读 · Ph.D. Student in Psychology</p>
+          <p>北京师范大学 心理学部 · Faculty of Psychology, Beijing Normal University</p>
+          <p>心理统计与测量 · Psychological Statistics & Measurement</p>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <div class="section-title"><p>01</p><h2>教育经历 <span>Education</span></h2></div>
+        <div>
+          <article class="education-row">
+            <p class="period">2026.09 —</p>
+            <div><h3>博士（心理学：心理统计与测量）</h3><p class="english">Ph.D. in Psychology (Psychological Statistics & Measurement)</p><p class="school">北京师范大学 心理学部</p><p class="english">Faculty of Psychology, Beijing Normal University</p></div>
+            <span class="status">在读 · Current</span>
+          </article>
+          <article class="education-row">
+            <p class="period">2023.06 — 2026.06</p>
+            <div><h3>应用心理硕士（应用心理）</h3><p class="english">Master of Applied Psychology</p><p class="school">天津师范大学 心理学部</p><p class="english">Faculty of Psychology, Tianjin Normal University</p></div>
+          </article>
+          <article class="education-row">
+            <p class="period">2018.09 — 2022.06</p>
+            <div><h3>工学学士（软件工程）</h3><p class="english">B.Eng. in Software Engineering</p><p class="school">山西农业大学 软件学院</p><p class="english">School of Software, Shanxi Agricultural University</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="research">
+        <div class="section-title"><p>02</p><h2>研究方向 <span>Research Interests</span></h2></div>
+        <ul class="research-list">
+          <li>心理统计与测量 <span>Psychological Statistics & Measurement</span></li>
+          <li>项目反应理论 <span>Item Response Theory</span></li>
+          <li>计算机自适应测验 <span>Computerized Adaptive Testing</span></li>
+          <li>智能心理评估 <span>Intelligent Psychological Assessment</span></li>
+        </ul>
+      </section>
+
+      <section class="section" id="publications">
+        <div class="section-title"><p>03</p><h2>研究成果 <span>Selected Work</span></h2></div>
+        <div class="work-group">
+          <h3>论文 <span>Publications</span></h3>
+          <ol class="citation-list">
+            <li><span class="work-year">2026</span><p><strong>齐运晓</strong>, 马苑秋, 高垚杰, & 刘拓*. PMPU-CAT Platform：面向青少年的问题性手机使用计算机自适应平台的研发. <em>心理与行为研究</em>, 24, 103–112.</p></li>
+            <li><span class="work-year">2026</span><p>Ma, Y., Duan, Y., <strong>Qi, Y.</strong>, Hu, Y., & Liu, T.* Developmental change in associations between mental health and academic ability across grades in adolescence: Evidence from IRT-based vertical scaling. <em>Behavioral Sciences</em>, 16. <a href="https://www.mdpi.com/2076-328X/16/1/78" target="_blank" rel="noreferrer">DOI</a></p></li>
+            <li><span class="work-year">Online</span><p>Gao, Y., Ma, Y., <strong>Qi, Y.</strong>, & Liu, T.* Development of a computerized adaptive item bank for the Big Five personality based on large language models. <em>Assessment</em>. <a href="https://journals.sagepub.com/doi/10.1177/10731911261427877" target="_blank" rel="noreferrer">DOI</a></p></li>
+            <li><span class="work-year">2025</span><p>高垚杰, <strong>齐运晓</strong>, 马苑秋, & 刘拓. 基于ChatGPT的情绪稳定性自适应题库开发的探索. <em>心理与行为研究</em>, 23(5), 685–694.</p></li>
+          </ol>
+        </div>
+        <div class="work-group">
+          <h3>会议报告 <span>Presentations</span></h3>
+          <ol class="citation-list">
+            <li><span class="work-year">2026</span><p><strong>Qi, Y.</strong>, Li, M., & Liu, T.* Development of a Large Language Model–Based Adaptive Item Bank for Problematic Mobile Phone Use. Paper presented at The 2026 Meeting of the International Society for Data Science and Analytics, Beijing, China.</p></li>
+            <li><span class="work-year">2025</span><p>马苑秋, 段优优, <strong>齐运晓</strong>, & 刘拓.* 青少年学业成就与心理健康的动态关系：基于IRT垂直等值的横断研究. 第二十六届全国心理学学术会议, 济南, 中国.</p></li>
+            <li><span class="work-year">2024</span><p><strong>齐运晓</strong>, 王子昊, & 刘拓*. 大五人格计算机自适应评估系统平台的研发. 中国社会心理学会2024年学术年会, 上海.</p></li>
+          </ol>
+        </div>
+        <div class="work-group">
+          <h3>软件著作权 <span>Software Copyrights</span></h3>
+          <ol class="citation-list">
+            <li><span class="work-year">2025</span><p>刘拓, <strong>齐运晓</strong>. 问题性手机使用计算机自适应评估系统 (V1.0) [计算机软件]. 软件著作权登记号：2025SR0765593.</p></li>
+            <li><span class="work-year">2025</span><p>刘拓, <strong>齐运晓</strong>, 高垚杰. 大五人格的计算机化自适应测评系统 (V1.0) [计算机软件]. 软件著作权登记号：2025SR1955557.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="honors">
+        <div class="section-title"><p>04</p><h2>荣誉与奖励 <span>Honors & Awards</span></h2></div>
+        <ol class="award-list">
+          <li><span>2025</span><div><h3>天津师范大学优秀毕业论文</h3><p>《问题性手机使用的智能化测评平台开发研究》</p></div></li>
+          <li><span>2025</span><div><h3>“厚粲杯”全国大学生心理与认知智能测评挑战赛全国赛二等奖</h3><p>主持</p></div></li>
+          <li><span>2025</span><div><h3>天津师范大学专业学位研究生优秀实践成果一等奖</h3><p>主持</p></div></li>
+          <li><span>2024–2025</span><div><h3>中国国际大学生创新创业大赛天津师范大学赛区一等奖、二等奖</h3><p>主持</p></div></li>
+        </ol>
+      </section>
+
+      <footer><p>齐运晓 · Yunxiao Qi</p><a href="#top">返回顶部 · Back to top ↑</a></footer>
+    </main>
+  </body>
+</html>
